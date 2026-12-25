@@ -1,4 +1,4 @@
-# Рецепти Омилени и Нотификации - Лабораториска вежба 3
+# Омилени рецепти и Нотификации - Лабораториска вежба 3
 
 <img width="1080" height="2400" alt="fav_icon_main" src="https://github.com/user-attachments/assets/d917ed9e-5611-49ae-986c-d8d1f98ef08f" />
 
