@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/meal.dart';
+import '../services/favorites_service.dart';
 
 class MealGridItem extends StatelessWidget {
   final Meal meal;
@@ -26,14 +27,49 @@ class MealGridItem extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Expanded(
-              child: Image.network(
-                meal.thumbnail,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) {
-                  return const Center(
-                    child: Icon(Icons.fastfood, size: 40),
-                  );
-                },
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.network(
+                    meal.thumbnail,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) {
+                      return const Center(
+                        child: Icon(Icons.fastfood, size: 40),
+                      );
+                    },
+                  ),
+                  Positioned(
+                    top: 6,
+                    right: 6,
+                    child: ListenableBuilder(
+                      listenable: FavoritesService.instance,
+                      builder: (context, _) {
+                        final isFav =
+                        FavoritesService.instance.isFavorite(meal.id);
+                        return Material(
+                          color: Colors.black45,
+                          shape: const CircleBorder(),
+                          child: IconButton(
+                            iconSize: 20,
+                            constraints: const BoxConstraints(
+                              minWidth: 36,
+                              minHeight: 36,
+                            ),
+                            padding: EdgeInsets.zero,
+                            icon: Icon(
+                              isFav ? Icons.favorite : Icons.favorite_border,
+                              color: isFav ? Colors.redAccent : Colors.white,
+                            ),
+                            onPressed: () {
+                              FavoritesService.instance.toggleFavorite(meal);
+                            },
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
               ),
             ),
             Padding(

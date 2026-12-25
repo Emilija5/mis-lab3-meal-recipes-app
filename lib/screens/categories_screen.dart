@@ -5,6 +5,8 @@ import '../services/meal_api_service.dart';
 import '../widgets/category_card.dart';
 import 'meal_detail_screen.dart';
 import 'meals_screen.dart';
+import 'favorites_screen.dart';
+import '../services/notification_service.dart';
 
 class CategoriesScreen extends StatefulWidget {
   const CategoriesScreen({super.key});
@@ -26,6 +28,9 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
   void initState() {
     super.initState();
     _loadCategories();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      NotificationService.instance.init();
+    });
   }
 
   @override
@@ -85,6 +90,18 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
       appBar: AppBar(
         title: const Text('Категории на рецепти'),
         actions: [
+          IconButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const FavoritesScreen(),
+                ),
+              );
+            },
+            tooltip: 'Омилени рецепти',
+            icon: const Icon(Icons.favorite),
+          ),
           IconButton(
             onPressed: _openRandomRecipe,
             tooltip: 'Рандом рецепт на денот',

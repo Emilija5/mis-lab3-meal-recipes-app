@@ -5,6 +5,7 @@ import '../models/meal.dart';
 import '../services/meal_api_service.dart';
 import '../widgets/meal_grid_item.dart';
 import 'meal_detail_screen.dart';
+import 'favorites_screen.dart';
 
 class MealsScreen extends StatefulWidget {
   final String categoryName;
@@ -112,6 +113,20 @@ class _MealsScreenState extends State<MealsScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.categoryName),
+        actions: [
+          IconButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const FavoritesScreen(),
+                ),
+              );
+            },
+            tooltip: 'Омилени рецепти',
+            icon: const Icon(Icons.favorite),
+          ),
+        ],
       ),
       body: Column(
         children: [
